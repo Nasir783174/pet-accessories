@@ -1,31 +1,33 @@
-/* Pet Accessories – site scripts (small, dependency-free, deferred).
-   Edit from the CMS: Appearance > Templates > JavaScript */
+/* Pet Accessories – site scripts (small, dependency-free, deferred). */
 (function () {
   "use strict";
 
   var doc = document;
+  var root = doc.documentElement;
   var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
 
   /* ---------- Mobile navigation ---------- */
+  // Keep this width in sync with the nav breakpoint in style.css
+  var desktopNav = window.matchMedia("(min-width: 961px)");
   var toggle = $(".nav-toggle");
   var nav = $("#primary-nav");
+
   function setNav(open) {
-    if (!toggle || !nav) return;
     nav.classList.toggle("is-open", open);
+    root.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
   if (toggle && nav) {
     toggle.addEventListener("click", function () { setNav(!nav.classList.contains("is-open")); });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setNav(false); });
+    doc.addEventListener("click", function (e) {
+      if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
+    });
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
-    window.addEventListener("resize", function () { if (window.innerWidth > 1100) setNav(false); });
+    desktopNav.addEventListener("change", function (e) { if (e.matches) setNav(false); });
   }
-
-  /* ---------- Table of contents: collapsed by default on small screens ---------- */
-  var toc = $("details.toc-details");
-  if (toc && window.matchMedia("(max-width: 700px)").matches) toc.open = false;
 
   /* ---------- Copy link button ---------- */
   var copyBtn = $("[data-copy-link]");
@@ -61,7 +63,7 @@
 
   function loadIndex() {
     if (index) return Promise.resolve(index);
-    return fetch("/search-index.json", { credentials: "same-origin" })
+    return fetch("/search-index.json", { credentials: "same-origin", cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) { index = d; return d; })
       .catch(function () { index = []; return index; });
@@ -81,7 +83,7 @@
     (index || []).forEach(function (p) {
       var title = p.t.toLowerCase(), rest = (p.e + " " + p.c).toLowerCase(), score = 0;
       for (var i = 0; i < words.length; i++) {
-        var w = words[i], inTitle = title.indexOf(w) > -1, inRest = rest.indexOf(w) > -1;
+        var inTitle = title.indexOf(words[i]) > -1, inRest = rest.indexOf(words[i]) > -1;
         if (!inTitle && !inRest) return;
         score += inTitle ? 3 : 1;
       }
@@ -100,20 +102,16 @@
     });
   }
   function openSearch() {
-    if (!overlay) return;
     lastFocus = doc.activeElement;
     overlay.hidden = false;
-    overlay.classList.add("is-open");
-    doc.body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
     message("Start typing to search our guides.");
     loadIndex().then(function () { if (input.value) render(input.value); });
-    setTimeout(function () { input.focus(); }, 30);
+    input.focus();
   }
   function closeSearch() {
-    if (!overlay) return;
-    overlay.classList.remove("is-open");
     overlay.hidden = true;
-    doc.body.style.overflow = "";
+    root.style.overflow = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   if (overlay && input && results) {
@@ -122,9 +120,18 @@
     overlay.addEventListener("click", function (e) { if (e.target === overlay) closeSearch(); });
     input.addEventListener("input", function () { loadIndex().then(function () { render(input.value); }); });
     doc.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && overlay.classList.contains("is-open")) closeSearch();
+      var open = !overlay.hidden;
+      if (e.key === "Escape" && open) { closeSearch(); return; }
+      if (e.key === "Tab" && open) {
+        // Keep keyboard focus inside the dialog
+        var items = $$("input, button, a[href]", overlay);
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+        return;
+      }
       var tag = (doc.activeElement && doc.activeElement.tagName) || "";
-      if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(tag) && !doc.activeElement.isContentEditable) {
+      if (e.key === "/" && !open && !/INPUT|TEXTAREA|SELECT/.test(tag) && !doc.activeElement.isContentEditable) {
         e.preventDefault(); openSearch();
       }
     });
@@ -143,17 +150,19 @@
       var field = form.elements[name];
       var out = $('[data-error-for="' + name + '"]', form);
       if (out) out.textContent = text || "";
-      if (field) { if (text) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid"); }
+      if (text) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
     };
     var validate = function () {
       var ok = true, first = null;
-      var name = form.elements.name.value.trim();
-      var email = form.elements.email.value.trim();
-      var message = form.elements.message.value.trim();
-      setError("name", ""); setError("email", ""); setError("message", "");
-      if (name.length < 2) { setError("name", "Please enter your name."); ok = false; first = first || form.elements.name; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError("email", "Please enter a valid email address."); ok = false; first = first || form.elements.email; }
-      if (message.length < 10) { setError("message", "Please write at least a short sentence (10 characters)."); ok = false; first = first || form.elements.message; }
+      var checks = [
+        ["name", form.elements.name.value.trim().length >= 2, "Please enter your name."],
+        ["email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.elements.email.value.trim()), "Please enter a valid email address."],
+        ["message", form.elements.message.value.trim().length >= 10, "Please write at least a short sentence (10 characters)."]
+      ];
+      checks.forEach(function (c) {
+        setError(c[0], c[1] ? "" : c[2]);
+        if (!c[1]) { ok = false; first = first || form.elements[c[0]]; }
+      });
       if (first) first.focus();
       return ok;
     };
@@ -170,7 +179,7 @@
 
       var endpoint = (form.getAttribute("data-endpoint") || "").trim();
       if (!endpoint) {
-        // No form service connected yet (set it in CMS > Settings > Contact form).
+        // No form service connected yet: set the data-endpoint attribute on the form.
         showStatus("ok", "Preview mode: the form works, but no form endpoint is connected yet, so nothing was sent.");
         form.reset();
         return;
