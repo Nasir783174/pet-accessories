@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pet Accessories</title>
+    <link>https://petaccessorypicks.com/</link>
+    <description>Honest pet product research for dog and cat owners</description>
+    <language>en-US</language>
+    <atom:link href="https://petaccessorypicks.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Best Dog Harnesses in 2026: Top Picks for Comfort, Safety, and Control</title>
+      <link>https://petaccessorypicks.com/dog-accessories/best-dog-harnesses</link>
+      <guid isPermaLink="true">https://petaccessorypicks.com/dog-accessories/best-dog-harnesses</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Dog Accessories</category>
+      <description>Compare six dog harnesses for comfort, fit, no-pull control, car travel, small breeds and outdoor use, plus sizing tips and the mistakes to avoid.</description>
+    </item>
+  </channel>
+</rss>
