@@ -289,7 +289,6 @@ button { cursor: pointer; }
 #trust > .container { padding-top: 48px; }
 .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 25px; }
 .trust-item { padding-top: 20px; border-top: 1px solid var(--line); }
-.trust-item svg { width: 25px; height: 25px; margin-bottom: 12px; color: var(--brand); }
 .trust-item h3 { margin-bottom: 10px; font-size: 1.46rem; line-height: 1.12; }
 .trust-item p { color: var(--ink-3); font-size: 0.94rem; line-height: 1.66; }
 
