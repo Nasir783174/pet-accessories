@@ -3,9 +3,8 @@
 
    Everything here is optional behaviour: the pages already work as plain
    HTML. Each block only runs if its elements exist on the page.
-     1. Mobile menu            4. Article contents + reading progress
-     2. Search popup           5. Contact form
-     3. Copy-link button
+     1. Mobile menu            3. Article contents + reading progress
+     2. Search popup           4. Contact form
    ========================================================================== */
 (() => {
   "use strict";
@@ -158,25 +157,7 @@
   });
 
 
-  /* ---------- 3. Copy-link button (share bar in articles) ---------- */
-  const copyButton = $("[data-copy-link]");
-
-  if (copyButton) {
-    copyButton.addEventListener("click", () => {
-      const url = location.href.split("#")[0];
-      navigator.clipboard.writeText(url).then(() => {
-        copyButton.classList.add("copied");
-        copyButton.setAttribute("aria-label", "Link copied");
-        setTimeout(() => {
-          copyButton.classList.remove("copied");
-          copyButton.setAttribute("aria-label", "Copy link");
-        }, 1800);
-      });
-    });
-  }
-
-
-  /* ---------- 4. Article contents list + reading progress bar ----------
+  /* ---------- 3. Article contents list + reading progress bar ----------
      The list is open on desktop (sticky sidebar) and closed on mobile.
      While scrolling, the heading being read is marked with aria-current. */
   const toc = $(".reading-side .toc");
@@ -220,7 +201,7 @@
   }
 
 
-  /* ---------- 5. Contact form ----------
+  /* ---------- 4. Contact form ----------
      To receive messages, put a form-service URL (Formspree, Web3Forms, ...)
      in the form's data-endpoint attribute in contact-us.html. */
   const form = $("#contact-form");
