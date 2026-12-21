@@ -513,8 +513,7 @@ button { cursor: pointer; }
 .profile-panel h1 { font-size: clamp(2.8rem, 5vw, 4.25rem); }
 .profile-panel .role { margin-top: 8px; color: var(--accent); font-size: 0.94rem; font-weight: 600; }
 .profile-panel .post-deck { margin: 10px 0 0; text-align: left; }
-.author-page .page-body { padding-top: 24px; padding-bottom: 48px; }
-.author-posts { padding: 46px 0 68px; border-top: 1px solid var(--line); }
+.author-page .page-body { padding-top: 24px; }
 
 /* Legal pages: policy links in the sidebar */
 .legal-page .page-head .container { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
@@ -561,7 +560,6 @@ button { cursor: pointer; }
 .form-card { padding: clamp(24px, 3.6vw, 48px); background: #f1f4ed; }
 .form-card h2 { margin-bottom: 14px; font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.12; }
 .form-card > p { margin-bottom: 18px; color: var(--ink-3); font-size: 0.96rem; }
-.form-card > .form-preview-note { padding: 8px 0 8px 12px; border-left: 2px solid #8d9e82; font-size: 0.83rem; line-height: 1.55; }
 .field { display: grid; gap: 6px; margin-bottom: 18px; }
 .field label { font-size: 0.91rem; font-weight: 600; }
 .field input, .field textarea { width: 100%; padding: 0.85rem 1rem; border: 1px solid #c5cec1; background: #fff; font-size: 1rem; }
@@ -572,7 +570,6 @@ button { cursor: pointer; }
 .hp { position: absolute; left: -9999px; }   /* spam trap: hidden from people, bots fill it in */
 .form-actions .btn { min-width: 170px; min-height: 49px; }
 .form-actions .btn[disabled] { opacity: 0.65; cursor: progress; }
-.form-note { margin-top: 16px; color: var(--ink-3); font-size: 0.8rem; line-height: 1.5; }
 .form-status { display: none; margin-top: 18px; padding: 14px 16px; font-size: 0.95rem; }
 .form-status.show { display: block; }
 .form-status.ok { border: 1px solid #bfdcc6; background: #eef3ea; color: var(--brand); }
