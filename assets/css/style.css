@@ -60,8 +60,9 @@
   --header-h: 91px;
 
   /* typography scale: desktop values. Tablet and mobile values are set below. */
-  --h1: 48px;  --h2: 32px;  --h3: 26px;  --h4: 22px;
+  --h1: 42px;  --h2: 28px;  --h3: 22px;  --h4: 20px;
   --text: 18px;                 /* article text and lists */
+  --lh: 30px;                   /* article text line height */
   --meta: 14px;                 /* author and date */
   --table: 16px;
   --nav: 15px;
@@ -72,12 +73,12 @@
   --h4-top: 24px;
   --gap-img: 32px;              /* above and below images */
 }
-@media (max-width: 1023px) { :root { --h1: 40px; --h2: 30px; --h3: 24px; --h4: 20px; --gutter: 48px; } }
+@media (max-width: 1023px) { :root { --gutter: 48px; } }
 @media (max-width: 960px)  { :root { --header-h: 76px; } }
 @media (max-width: 767px) {
   :root {
-    --h1: 32px;  --h2: 26px;  --h3: 22px;
-    --text: 17px;  --meta: 13px;  --table: 15px;  --nav: 16px;
+    --h1: 32px;  --h2: 24px;  --h3: 20px;  --h4: 18px;
+    --text: 17px;  --lh: 28px;  --meta: 13px;  --table: 15px;  --nav: 16px;
     --gap-p: 18px;  --gap-h1: 20px;
     --h2-top: 32px;  --h2-bottom: 16px;
     --h3-top: 28px;  --h3-bottom: 12px;
@@ -473,7 +474,7 @@ button { cursor: pointer; }
 
 
 /* ---------- 10. Article text (.prose is used by articles and text pages) ---------- */
-.prose { color: var(--ink-2); font-size: var(--text); line-height: 1.75; overflow-wrap: break-word; }
+.prose { color: var(--ink-2); font-size: var(--text); line-height: var(--lh); overflow-wrap: break-word; }
 .prose p { margin-bottom: var(--gap-p); }
 .prose h2 { margin: var(--h2-top) 0 var(--h2-bottom); scroll-margin-top: 18px; }
 .prose h3 { margin: var(--h3-top) 0 var(--h3-bottom); scroll-margin-top: 18px; }
@@ -505,7 +506,7 @@ button { cursor: pointer; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex-shrink: 0; color: var(--brand); font-size: 1.5rem; font-weight: 400; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
-.faq-a { padding: 0 25px 16px 2px; color: var(--ink-2); font-size: var(--text); line-height: 1.75; }
+.faq-a { padding: 0 25px 16px 2px; color: var(--ink-2); font-size: var(--text); line-height: var(--lh); }
 .faq-a p { margin-bottom: 12px; }
 .faq-a p:last-child { margin-bottom: 0; }
 
