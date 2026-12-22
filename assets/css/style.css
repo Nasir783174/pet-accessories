@@ -428,7 +428,8 @@ button { cursor: pointer; }
 .toc li a:hover, .toc li a[aria-current="location"] { padding-left: 9px; box-shadow: inset 2px 0 var(--accent); color: var(--brand); font-weight: 650; }   /* aria-current set by main.js while scrolling */
 
 .author-box { display: flex; align-items: flex-start; gap: 20px; margin-top: 3rem; padding: 29px; background: var(--soft); }
-.author-box img { flex-shrink: 0; width: 84px; height: 84px; border-radius: 50%; }
+.author-box > a { flex-shrink: 0; }
+.author-box img { width: 84px; height: 84px; border-radius: 50%; }
 .author-box h2 { margin: 2px 0 6px; font-size: var(--h3); }
 .author-box h2 a { color: inherit; text-decoration: none; }
 .author-box p:not(.kicker) { color: var(--ink-2); font-size: 0.96rem; line-height: 1.6; }
@@ -596,6 +597,14 @@ button { cursor: pointer; }
 
 
 /* ---------- 15. Footer and print ---------- */
+/* Social profile links (footer and author blocks) */
+.social, .site-footer .social { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.social li { margin: 0; }
+.social a, .site-footer .social a:not(.brand), .prose .social a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid currentColor; border-radius: 50%; color: inherit; }
+.social a:hover, .site-footer .social a:not(.brand):hover { color: var(--accent); }
+.social svg { width: 18px; height: 18px; }
+.author-band .social a:hover { background: #fff; color: var(--brand); }
+
 .site-footer { border-top: 1px solid var(--line); background: #f6f7f3; color: var(--ink-2); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 0.85fr 1fr; gap: 35px; padding: 50px 0 40px; }
 .footer-brand p { max-width: 28em; margin-top: 18px; color: var(--ink-3); font-size: 0.91rem; line-height: 1.65; }
